@@ -1,0 +1,16 @@
+package com.tresbe_redsis.back.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import com.tresbe_redsis.back.entity.DataPayEntityDTO;
+
+@Repository
+public interface DataPayRepository extends JpaRepository<DataPayEntityDTO, Long>{
+	
+	@Query("SELECT e FROM DataPayEntityDTO e WHERE e.idQr = :idQr")
+	DataPayEntityDTO getStatusQRById(@Param("idQr") String idQr);
+
+}
