@@ -10,7 +10,7 @@ import com.tresbe_redsis.back.entity.DataPayEntityDTO;
 @Repository
 public interface DataPayRepository extends JpaRepository<DataPayEntityDTO, Long>{
 	
-	@Query("SELECT e FROM DataPayEntityDTO e WHERE e.idQr = :idQr")
-	DataPayEntityDTO getStatusQRById(@Param("idQr") String idQr);
+	@Query("SELECT e FROM DataPayEntityDTO e WHERE e.idBcp = :idBcp")
+	DataPayEntityDTO getStatusQRById(@Param("idBcp") Integer idBcp);
 
 }

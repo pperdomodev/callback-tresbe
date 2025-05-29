@@ -13,7 +13,7 @@ public class QueryService {
 	@Autowired
 	private DataPayRepository repository;
 	
-	public DataPayEntityDTO getStatusQr(String id) {
+	public DataPayEntityDTO getStatusQr(Integer id) {
 		
 		DataPayEntityDTO entity = repository.getStatusQRById(id);
 		

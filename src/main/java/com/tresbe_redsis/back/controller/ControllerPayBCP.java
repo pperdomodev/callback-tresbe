@@ -39,7 +39,7 @@ public class ControllerPayBCP {
 		DataVerifyPayResponse response = new DataVerifyPayResponse();
 		
 		try {
-			DataPayEntityDTO entityData = service.getStatusQr(id);
+			DataPayEntityDTO entityData = service.getStatusQr(Integer.parseInt(id));
             
 			DataVerifyPay data = new DataVerifyPay();
 			
