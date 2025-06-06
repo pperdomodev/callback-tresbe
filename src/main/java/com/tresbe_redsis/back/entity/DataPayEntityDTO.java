@@ -1,5 +1,6 @@
 package com.tresbe_redsis.back.entity;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -14,6 +15,7 @@ import lombok.Setter;
 @Getter
 @Entity
 @Table(name = "data_pay_bcp")
+@Schema(description = "Entidad que representa un pago de QR Bcp")
 public class DataPayEntityDTO {
 
 	@Id

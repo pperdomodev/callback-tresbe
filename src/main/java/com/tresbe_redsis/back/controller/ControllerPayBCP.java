@@ -1,8 +1,5 @@
 package com.tresbe_redsis.back.controller;
 
-import java.util.HashMap;
-import java.util.Map;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -23,8 +20,22 @@ import com.tresbe_redsis.back.exceptions.PayNotFoundExceptions;
 import com.tresbe_redsis.back.repository.DataPayRepository;
 import com.tresbe_redsis.back.service.QueryService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+
+
+/**
+ * Class Controller
+ * 
+ * @author Paulo Perdomo
+ * 
+ */
 @RestController
 @RequestMapping("/api/bcp")
+@Tag(name = "Controlador para Servicios", description = "Operaciones relacionadas con el registro del pago del QR y consultas del pago")
 public class ControllerPayBCP {
 	
 	@Autowired
@@ -34,6 +45,11 @@ public class ControllerPayBCP {
 	private QueryService service;
 	
 	@GetMapping("/consult/{id}")
+	@Operation(summary = "Obtener registro de pago por ID de QR", description = "Retorna un json con la informacion del pago")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Registro encontrado"),
+            @ApiResponse(responseCode = "404", description = "Registro no encontrado")
+    })
 	public ResponseEntity<DataVerifyPayResponse> getStatusQRById(@PathVariable String id) {
 		
 		DataVerifyPayResponse response = new DataVerifyPayResponse();
@@ -66,6 +82,11 @@ public class ControllerPayBCP {
 	}
 	
 	@PostMapping("/process")
+	@Operation(summary = "Registro de pago de QR BCP", description = "Retorna un json con la informacion de exito")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Registro creado con exito"),
+            @ApiResponse(responseCode = "404", description = "Registro con error")
+    })
 	public DataPayResponseDTO processCallPay(@RequestBody DataPayRequestDTO request) {
 		
 		DataPayEntityDTO entity = new DataPayEntityDTO();
