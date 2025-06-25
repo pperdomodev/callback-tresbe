@@ -12,5 +12,8 @@ public interface DataPayRepository extends JpaRepository<DataPayEntityDTO, Long>
 	
 	@Query("SELECT e FROM DataPayEntityDTO e WHERE e.idBcp = :idBcp")
 	DataPayEntityDTO getStatusQRById(@Param("idBcp") Integer idBcp);
+	
+	@Query("SELECT COUNT(e) > 0 FROM DataPayEntityDTO e WHERE e.idBcp = :idBcp")
+	boolean findByIdBcp(@Param("idBcp") Integer idBcp);
 
 }

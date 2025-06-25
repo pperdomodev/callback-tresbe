@@ -11,6 +11,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
+import java.util.concurrent.ThreadLocalRandom;
 
 @Configuration
 public class SecurityConfig {
@@ -40,16 +41,22 @@ public class SecurityConfig {
             @Override
             public void commence(HttpServletRequest request, HttpServletResponse response,
                                AuthenticationException authException) throws IOException {
+            	
+            	int numeroAleatorio = ThreadLocalRandom.current().nextInt(1000, 10000);
+            	
+            	String jsonResponse = """
+                        {
+                            "State": "003",
+                            "Message": "Autenticación fallida",
+                            "data": { "Id": "E-%d" }
+                        }
+                        """.formatted(numeroAleatorio);
+            	
+            	
                 response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
                 response.setContentType("application/json");
                 response.setCharacterEncoding("UTF-8");
-                response.getWriter().write("""
-                    {
-                        "State": "003",
-                        "Message": "Autenticación fallida",
-                        "data": { "Id": "null"}
-                    }
-                    """);
+                response.getWriter().write(jsonResponse);
             }
 
             @Override
