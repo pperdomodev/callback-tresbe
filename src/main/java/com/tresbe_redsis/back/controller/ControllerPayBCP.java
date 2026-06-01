@@ -63,6 +63,7 @@ public class ControllerPayBCP {
 			data.setId(entityData.getId()+"");
 			data.setOperationNumber(entityData.getOperationNumber());
 			data.setDescription(entityData.getDescription());
+			data.setReceiverBank(entityData.getReceiverBank());
 			
 			response.setMessage("COMPLETADO");
 			response.setData(data);

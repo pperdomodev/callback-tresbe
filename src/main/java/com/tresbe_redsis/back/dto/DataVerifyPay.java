@@ -21,5 +21,7 @@ public class DataVerifyPay {
     private String amount;
 	@Schema(description = "Numero de Operacion", example = "12346798798")
     private String operationNumber;
+	@Schema(description = "Codigo del banco que recibe", example = "BCP")
+    private String receiverBank;
 
 }
